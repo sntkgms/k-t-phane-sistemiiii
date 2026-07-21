@@ -1,0 +1,103 @@
+﻿@model List<kütüphane_sistemiiii.Models.Book>
+
+<div class="container mt-4">
+
+    <h1 class="mb-4 text-center fw-bold">📚 Kitap Yönetim Paneli</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-muted">Toplam @Model.Count kitap</span>
+        <a class="btn btn-success shadow" href="/Book/Create">➕ Yeni Kitap</a>
+    </div>
+
+    <!-- 🔍 ARAMA -->
+    <form method="get" class="mb-3 d-flex">
+        <input type="text" name="search"
+               value="@Context.Request.Query["search"]"
+               class="form-control me-2"
+               placeholder="🔍 Kitap ara..." />
+        <button class="btn btn-dark">Ara</button>
+    </form>
+
+    <!-- Dashboard -->
+    <div class="row mb-4 text-center">
+
+        <div class="col-md-4 mb-2">
+            <div class="card text-white shadow border-0"
+                 style="background: linear-gradient(45deg,#4facfe,#00f2fe);">
+                <div class="card-body">
+                    <h5>📚 Toplam</h5>
+                    <h2>@Model.Count</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <div class="card text-white shadow border-0"
+                 style="background: linear-gradient(45deg,#43e97b,#38f9d7);">
+                <div class="card-body">
+                    <h5>🆕 Son Eklenen</h5>
+                    <h6>@(Model.LastOrDefault()?.Title ?? "Yok")</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <div class="card text-white shadow border-0"
+                 style="background: linear-gradient(45deg,#667eea,#764ba2);">
+                <div class="card-body">
+                    <h5>⚡ Sistem</h5>
+                    <h6>🟢 Aktif</h6>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Tablo -->
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>📖 Kitap</th>
+                        <th>✍️ Yazar</th>
+                        <th>📅 Yıl</th>
+                        <th class="text-center">⚙️</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted py-4">
+                                📭 Kitap bulunamadı
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.Title</td>
+                                <td>@item.Author</td>
+                                <td>@item.Year</td>
+                                <td class="text-center">
+                                    <a class="btn btn-outline-warning btn-sm me-1"
+                                       href="/Book/Edit/@item.Id">✏️</a>
+                                    <a class="btn btn-outline-danger btn-sm"
+                                       href="/Book/Delete/@item.Id">🗑</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
